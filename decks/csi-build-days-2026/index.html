@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en" data-brand="github" data-theme="copilot-dark" data-deck-title="CSI Build Days: Holiday 2026 Wrap-Up Special">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CSI Build Days Holiday 2026 Wrap-Up Special: Octoverse 2026, CSI 2026 Wrapped, GitHub Universe TL;DR, 2027 Year of Security, Microsoft Foundry, and 2027 Roadmap.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23160048'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%235FED83'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23C898FD'/%3E%3Ccircle cx='32' cy='46' r='7' fill='%233094FF'/%3E%3Cpath d='M20 26v6c0 6 12 6 12 14m12-20v6c0 6-12 6-12 14' stroke='%23FFFFFF' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>CSI Build Days: Holiday 2026 Wrap-Up Special</title>
+  <link rel="stylesheet" href="../../brands/github/tokens.css">
+  <link rel="stylesheet" href="../../brands/github/themes/copilot-dark.css">
+  <link rel="stylesheet" href="./deck.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CSI</div>
+        <div class="brand-title">CSI Build Days · Holiday 2026 Wrap-Up Special</div>
+      </div>
+      <div class="scenario-rail" aria-live="polite">
+        <span class="scenario-label">git log</span>
+        <strong id="scenarioStage">Holiday 2026 Special</strong>
+      </div>
+      <div class="top-actions">
+        <button class="small-button" id="notesButton" type="button" aria-expanded="false" aria-controls="notesDrawer" title="Toggle speaker notes (N)">Notes (N)</button>
+        <button class="small-button" id="sourcesButton" type="button">Sources</button>
+        <button class="small-button" id="fullscreenButton" type="button">Full screen</button>
+      </div>
+    </header>
+
+    <main class="stage-shell">
+      <div class="stage" id="stage" aria-live="polite">
+        <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
+        <!-- SLIDE 01: COVER -->
+        <section class="slide active cover-slide" data-title="Holiday 2026 Wrap-Up Special" data-scenario-stage="--since=&quot;2026&quot;">
+          <div class="cover-layout">
+            <div class="cover-copy">
+              <div class="eyebrow stagger-in" style="--stagger: 0;">Microsoft · GitHub · Constellation Software Inc.</div>
+              <h1 class="cover-title stagger-in" style="--stagger: 1;">CSI Build Days<br><span class="gradient-holiday">Holiday 2026 Wrap-Up</span></h1>
+              <div class="terminal-pill stagger-in" style="--stagger: 2;">
+                <span class="prompt" aria-hidden="true">$</span>
+                <code id="coverCommand" data-full-command='git log --since="2026" --stat --graph'>git log --since="2026" --stat --graph</code><span class="term-cursor" aria-hidden="true"></span>
+              </div>
+              <p class="cover-lede stagger-in" style="--stagger: 3;">High-signal builder recap before the holiday prod freeze—real wins, Universe TL;DR, and what’s next in 2027.</p>
+              <div class="cover-og-strip stagger-in" style="--stagger: 4;">
+                <span class="mini-label">Built for teams across CSI</span>
+                <img src="./assets/csi-ogs-strip.png" alt="Constellation Software operating groups: Volaris, Harris, Jonas Software, Vela Software, and Perseus Group">
+              </div>
+            </div>
+            <figure class="hero-frame stagger-in" style="--stagger: 2;">
+              <img src="./assets/hero-holiday.png" alt="Microsoft, GitHub, and Constellation Software Inc. Build Days Holiday Special banner with snow-capped letters and glowing git branches">
+              <div class="hero-sheen" aria-hidden="true"></div>
+              <figcaption class="hero-badge">🎄 Special Edition · Dec 2026</figcaption>
+            </figure>
+          </div>
+          <div class="source-note">
+            <span>Space / Arrows to advance · Press <code>N</code> for Speaker Notes · <code>F</code> for Fullscreen</span>
+            <span>CSI Build Days · Holiday 2026</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 02: RELEASE NOTES (AGENDA) -->
+        <section class="slide agenda-slide" data-title="Release Notes" data-scenario-stage="Release Notes">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">Release notes · v2026.12</div>
+              <h2 class="section-title">What’s shipping in <span class="gradient-text">today’s session</span></h2>
+            </div>
+            <div class="slide-index">02</div>
+          </div>
+
+          <div class="git-graph-wrap" aria-hidden="true">
+            <svg class="git-graph-svg" id="agendaGitSvg" viewBox="0 0 1200 84" fill="none">
+              <defs>
+                <linearGradient id="branchGrad" x1="120" y1="0" x2="1080" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5FED83"/>
+                  <stop offset="35%" stop-color="#C898FD"/>
+                  <stop offset="68%" stop-color="#FE4C25"/>
+                  <stop offset="100%" stop-color="#3094FF"/>
+                </linearGradient>
+              </defs>
+              <path d="M120 50 H1080" stroke="rgba(255,255,255,0.14)" stroke-width="5" stroke-linecap="round"/>
+              <path id="agendaBranchActive" class="agenda-branch-active" d="M120 50 H1080" stroke="url(#branchGrad)" stroke-width="5" stroke-linecap="round"/>
+              <path id="agendaBranchPulse" class="branch-pulse" d="M120 50 H1080" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="12 24" stroke-linecap="round"/>
+
+              <g id="agendaHeadTag" class="head-tag" transform="translate(120, 0)">
+                <rect x="-32" y="4" width="64" height="20" rx="10" fill="#5FED83"/>
+                <text x="0" y="18" text-anchor="middle" fill="#000000" font-size="10.5" font-weight="800" font-family="Mona Sans Mono, monospace">HEAD</text>
+                <path d="M0 24 L0 35" stroke="#5FED83" stroke-width="2"/>
+              </g>
+
+              <g id="agendaNode0" class="agenda-node is-reached is-current">
+                <circle class="commit-ring" cx="120" cy="50" r="16" stroke="#5FED83" stroke-width="2"/>
+                <circle class="commit-dot" cx="120" cy="50" r="10.5" fill="#5FED83" stroke="#000" stroke-width="3.5"/>
+              </g>
+              <g id="agendaNode1" class="agenda-node">
+                <circle class="commit-ring" cx="360" cy="50" r="16" stroke="#C898FD" stroke-width="2"/>
+                <circle class="commit-dot" cx="360" cy="50" r="10.5" fill="#C898FD" stroke="#000" stroke-width="3.5"/>
+              </g>
+              <g id="agendaNode2" class="agenda-node">
+                <circle class="commit-ring" cx="600" cy="50" r="16" stroke="#FE4C25" stroke-width="2"/>
+                <circle class="commit-dot" cx="600" cy="50" r="10.5" fill="#FE4C25" stroke="#000" stroke-width="3.5"/>
+              </g>
+              <g id="agendaNode3" class="agenda-node">
+                <circle class="commit-ring" cx="840" cy="50" r="16" stroke="#3094FF" stroke-width="2"/>
+                <circle class="commit-dot" cx="840" cy="50" r="10.5" fill="#3094FF" stroke="#000" stroke-width="3.5"/>
+              </g>
+              <g id="agendaNode4" class="agenda-node">
+                <circle class="commit-ring" cx="1080" cy="50" r="16" stroke="#D3FA37" stroke-width="2"/>
+                <circle class="commit-dot" cx="1080" cy="50" r="10.5" fill="#D3FA37" stroke="#000" stroke-width="3.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="agenda-grid">
+            <article class="card agenda-card tone-green">
+              <span class="commit-sha">c01 · 🎧</span>
+              <h3>2026 Wrapped</h3>
+              <p>GitHub Octoverse hockey sticks + CSI wins.</p>
+            </article>
+            <article class="card agenda-card tone-purple" data-build-step="1">
+              <span class="commit-sha">c02 · 🌌</span>
+              <h3>Universe TL;DR</h3>
+              <p>Infra, Fusion, Copilot App, Projects &amp; GA Workflows.</p>
+            </article>
+            <article class="card agenda-card tone-orange" data-build-step="2">
+              <span class="commit-sha">c03 · 🛡️</span>
+              <h3>2027: Security</h3>
+              <p>Agentic threats &amp; secure-by-default AppSecDevOps.</p>
+            </article>
+            <article class="card agenda-card tone-blue" data-build-step="3">
+              <span class="commit-sha">c04 · 🤖</span>
+              <h3>Beyond GitHub</h3>
+              <p>Microsoft Foundry + Copilot secure AI apps.</p>
+            </article>
+            <article class="card agenda-card tone-lime" data-build-step="4">
+              <span class="commit-sha">c05 · 🗺️</span>
+              <h3>2027 Roadmap</h3>
+              <p>Next CSI Build Days sessions landing in Q1–Q2.</p>
+            </article>
+          </div>
+
+          <div class="agenda-footer" data-build-step="5">
+            <span class="pill accent">Practical builder series</span>
+            <span>Real workflows, live patterns, zero fluff — built for CSI engineering teams.</span>
+          </div>
+          <div class="source-note">
+            <span>Progressive reveal enabled · Watch <code>HEAD</code> advance commit-by-commit</span>
+            <span>CSI Build Days</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 03: GITHUB 2026 WRAPPED — HOCKEY STICK CHARTS -->
+        <section class="slide wrapped-slide" data-title="GitHub 2026 Wrapped: Hockey Stick Year" data-scenario-stage="🎧 GitHub 2026 Wrapped">
+          <div class="section-heading compact">
+            <div>
+              <div class="wrapped-tag-row">
+                <span class="wrapped-pill">2026 WRAPPED · GITHUB OCTOVERSE</span>
+              </div>
+              <h2 class="section-title">The year developer activity <span class="gradient-wrapped">went vertical</span></h2>
+            </div>
+            <div class="heading-right">
+              <button class="small-button" id="replayHockey" type="button" title="Replay hockey-stick growth curves">↻ Replay curves</button>
+              <button class="small-button zoom-trigger" type="button" data-zoom-src="./assets/octoverse-hockey-sticks.png" data-zoom-alt="GitHub Octoverse 2026 monthly hockey stick charts: 220M merged PRs, 7.38B commits, and 30.3M new repos per month">View original chart</button>
+              <div class="slide-index">03</div>
+            </div>
+          </div>
+
+          <div class="hockey-grid" id="hockeyGrid" aria-label="GitHub Octoverse 2026 monthly hockey stick growth charts"></div>
+
+          <div class="annual-strip" id="annualStrip" data-build-step="1"></div>
+
+          <div class="source-note">
+            <span>Source: Octoverse 2026 (12 months ending Sept 30, 2026 · public &amp; private repos)</span>
+            <a href="https://octoverse.github.com/" target="_blank" rel="noopener">octoverse.github.com</a>
+          </div>
+        </section>
+
+        <!-- SLIDE 04: GITHUB 2026 WRAPPED — AGENTIC INFLECTION -->
+        <section class="slide wrapped-slide" data-title="GitHub 2026 Wrapped: Agentic Inflection" data-scenario-stage="🎧 GitHub 2026 Wrapped">
+          <div class="section-heading compact">
+            <div>
+              <div class="wrapped-tag-row">
+                <span class="wrapped-pill">2026 WRAPPED · AGENTIC INFLECTION</span>
+              </div>
+              <h2 class="section-title">From trying AI to <span class="gradient-wrapped">building with agents</span></h2>
+            </div>
+            <div class="slide-index">04</div>
+          </div>
+
+          <div class="inflection-layout">
+            <div class="inflection-cards" id="inflectionCards"></div>
+            <aside class="card top-langs-card" data-build-step="1">
+              <div class="langs-head">
+                <div class="wrapped-card-kicker">TOP LANGUAGES · TRACKLIST</div>
+                <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <h3>Fastest-growing stacks</h3>
+              <div class="lang-list" id="topLanguagesList"></div>
+              <div class="lang-footnote">TypeScript leads 35% of 2026 agent-active repos.</div>
+            </aside>
+          </div>
+
+          <div class="source-note">
+            <span>Octoverse 2026: 40%+ PRs start with an agent draft (up from 17% in March) · 61% multi-model Copilot users</span>
+            <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener">GitHub Blog</a>
+          </div>
+        </section>
+
+        <!-- SLIDE 05: CSI 2026 WRAPPED — COMMUNITY & BUILD DAYS -->
+        <section class="slide wrapped-slide csi-wrapped-slide" data-title="CSI 2026 Wrapped: Our Community" data-scenario-stage="🎧 CSI 2026 Wrapped">
+          <div class="section-heading compact">
+            <div>
+              <div class="wrapped-tag-row">
+                <span class="wrapped-pill csi">CSI 2026 WRAPPED · COMMUNITY</span>
+              </div>
+              <h2 class="section-title">CSI builders showed up <span class="gradient-csi">all year long</span></h2>
+            </div>
+            <div class="slide-index">05</div>
+          </div>
+
+          <div class="csi-community-grid" id="csiCommunityGrid"></div>
+
+          <div class="og-showcase-card" data-build-step="1">
+            <div class="og-showcase-copy">
+              <span class="wrapped-card-kicker">ACROSS CONSTELLATION SOFTWARE INC.</span>
+              <strong>Builders connecting across operating groups</strong>
+            </div>
+            <img src="./assets/csi-ogs-strip.png" alt="Volaris, Harris, Jonas Software, Vela Software, and Perseus Group logos">
+          </div>
+
+          <div class="source-note">
+            <span>CSI Build Days 2026 community metrics · Editable in <code>data/wrapped-2026.json</code></span>
+            <span>Constellation Software Inc.</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 06: CSI 2026 WRAPPED — PLATFORM WINS -->
+        <section class="slide wrapped-slide csi-wrapped-slide" data-title="CSI 2026 Wrapped: Platform Wins" data-scenario-stage="🎧 CSI 2026 Wrapped">
+          <div class="section-heading compact">
+            <div>
+              <div class="wrapped-tag-row">
+                <span class="wrapped-pill csi">CSI 2026 WRAPPED · TOP WINS</span>
+              </div>
+              <h2 class="section-title">Adoption doubled. <span class="gradient-csi">Platforms unified.</span></h2>
+            </div>
+            <div class="slide-index">06</div>
+          </div>
+
+          <div class="csi-wins-grid" id="csiWinsGrid"></div>
+
+          <div class="aura-banner" id="csiAuraBanner" data-build-step="1"></div>
+
+          <div class="source-note">
+            <span>CSI 2026 GitHub Enterprise, Copilot &amp; migration milestones · Editable in <code>data/wrapped-2026.json</code></span>
+            <span>Next up: GitHub Universe TL;DR →</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 07: GITHUB UNIVERSE 2026 TL;DR -->
+        <section class="slide universe-slide" data-title="GitHub Universe 2026 TL;DR" data-scenario-stage="🌌 Universe 2026 TL;DR">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">GitHub Universe 2026 · TL;DR</div>
+              <h2 class="section-title">AI-assisted coding → <span class="gradient-text">AI-orchestrated delivery</span></h2>
+            </div>
+            <div class="slide-index">07</div>
+          </div>
+
+          <div class="universe-bar-row">
+            <div class="filter-bar" role="group" aria-label="Filter Universe announcements by pillar">
+              <button class="chip-btn is-active" type="button" data-pillar="all" aria-pressed="true">All 6 highlights</button>
+              <button class="chip-btn" type="button" data-pillar="velocity" aria-pressed="false">⚡ Velocity</button>
+              <button class="chip-btn" type="button" data-pillar="intelligence" aria-pressed="false">🧠 Intelligence</button>
+              <button class="chip-btn" type="button" data-pillar="quality" aria-pressed="false">🛡️ Quality</button>
+            </div>
+            <div class="paradigm-strip" aria-hidden="true">
+              <span class="p-old">1 Dev → 1 Prompt</span>
+              <span class="p-chevrons"><span>›</span><span>›</span><span>›</span></span>
+              <span class="p-new">1 Dev → Parallel Agents</span>
+            </div>
+          </div>
+
+          <div class="universe-radar-grid" id="universeRadarGrid">
+            <article class="card radar-card stagger-in" style="--stagger: 0;" data-pillars="velocity">
+              <span class="pillar-tag velocity">Velocity</span>
+              <h3>GitHub Infrastructure</h3>
+              <p><strong>180×</strong> Git throughput · <strong>5,000</strong> agents per repo on Azure.</p>
+            </article>
+            <article class="card radar-card stagger-in" style="--stagger: 1;" data-pillars="intelligence velocity">
+              <span class="pillar-tag intelligence">Intelligence</span>
+              <h3>Copilot Fusion</h3>
+              <p>Multi-model routing · <strong>−50%</strong> cost &amp; <strong>−40%</strong> time/task.</p>
+            </article>
+            <article class="card radar-card stagger-in" style="--stagger: 2;" data-pillars="intelligence">
+              <span class="pillar-tag intelligence">Intelligence</span>
+              <h3>Copilot App &amp; Projects</h3>
+              <p>Agent-native workspace + multi-repo outcome orchestration.</p>
+            </article>
+            <article class="card radar-card stagger-in" style="--stagger: 3;" data-pillars="quality">
+              <span class="pillar-tag quality">Quality</span>
+              <h3>AI Scanning &amp; Review Max</h3>
+              <p><strong>200M+</strong> review findings, AI security scans &amp; Agentic Autofix.</p>
+            </article>
+            <article class="card radar-card stagger-in" style="--stagger: 4;" data-pillars="quality">
+              <span class="pillar-tag quality">Quality</span>
+              <h3>Supply Chain &amp; Lockfiles</h3>
+              <p>Actions Workflow Lockfiles GA + AI secret detection.</p>
+            </article>
+            <article class="card radar-card stagger-in" style="--stagger: 5;" data-pillars="velocity quality">
+              <span class="pillar-tag velocity">Velocity · GA</span>
+              <h3>Agentic Workflows GA</h3>
+              <p>Event-driven Markdown agents in Actions — GA Oct 28, 2026.</p>
+            </article>
+          </div>
+
+          <div class="source-note">
+            <span>Click any pillar to highlight mapped Universe 2026 releases</span>
+            <a href="https://blog.github.com/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/" target="_blank" rel="noopener">GitHub Universe 2026 Blog</a>
+          </div>
+        </section>
+
+        <!-- SLIDE 08: GITHUB INFRASTRUCTURE SCALE -->
+        <section class="slide infra-slide" data-title="GitHub Infrastructure Scale" data-scenario-stage="🌌 GitHub Infrastructure">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">Universe · Infrastructure</div>
+              <h2 class="section-title">Rebuilt for <span class="gradient-text">5,000 concurrent agents</span></h2>
+            </div>
+            <div class="slide-index">08</div>
+          </div>
+
+          <div class="infra-layout">
+            <div class="infra-stats">
+              <article class="card hero-stat-card accent-green stagger-in" style="--stagger: 0;">
+                <span class="stat-kicker">GIT THROUGHPUT IN TESTING</span>
+                <strong class="big-num" data-count-target="180" data-count-suffix="×" data-count-decimals="0">180×</strong>
+                <span class="stat-sub">7,200 sustained writes / sec per repo</span>
+              </article>
+              <div class="infra-mini-grid">
+                <article class="card mini-stat stagger-in" style="--stagger: 1;">
+                  <strong data-count-target="4" data-count-prefix="+" data-count-suffix="M" data-count-decimals="0">+4M</strong>
+                  <span>CPU cores</span>
+                </article>
+                <article class="card mini-stat stagger-in" style="--stagger: 2;">
+                  <strong data-count-target="160" data-count-prefix="+" data-count-suffix=" PB" data-count-decimals="0">+160 PB</strong>
+                  <span>High-speed storage</span>
+                </article>
+                <article class="card mini-stat stagger-in" style="--stagger: 3;">
+                  <strong data-count-target="50" data-count-prefix="+" data-count-suffix=" Tb/s" data-count-decimals="0">+50 Tb/s</strong>
+                  <span>Network capacity</span>
+                </article>
+              </div>
+            </div>
+
+            <div class="card infra-diagram-card" id="infraDiagramCard" data-mode="per-ref">
+              <div class="diagram-header">
+                <span id="infraModeLabel">Decoupled Git on Azure · Per-Ref Locking</span>
+                <div class="mini-toggle-group" role="group" aria-label="Compare Git lock architectures">
+                  <button class="mini-toggle is-active" type="button" data-infra-mode="per-ref" aria-pressed="true">Per-Ref Lock (180×)</button>
+                  <button class="mini-toggle" type="button" data-infra-mode="legacy" aria-pressed="false">Legacy Single Lock</button>
+                </div>
+              </div>
+              <svg class="infra-svg" id="infraSvg" viewBox="0 0 640 246" role="img" aria-label="Interactive architecture simulation comparing Legacy Single Lock contention against 5,000 concurrent agents streaming through Per-Reference Locking into Azure Blob Storage">
+                <defs>
+                  <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5FED83"/>
+                    <stop offset="50%" stop-color="#C898FD"/>
+                    <stop offset="100%" stop-color="#3094FF"/>
+                  </linearGradient>
+                </defs>
+                <!-- 3 Parallel Agent Write Lanes (Input -> Compute -> Blob) -->
+                <path id="infraLane0" class="infra-lane" d="M168 68 C215 68, 225 84, 272 84 H476" stroke="url(#pipeGrad)" stroke-width="2.5" fill="none"/>
+                <path id="infraLane1" class="infra-lane" d="M168 123 H476" stroke="url(#pipeGrad)" stroke-width="2.5" fill="none"/>
+                <path id="infraLane2" class="infra-lane" d="M168 178 C215 178, 225 162, 272 162 H476" stroke="url(#pipeGrad)" stroke-width="2.5" fill="none"/>
+
+                <!-- Left: Agents -->
+                <rect x="14" y="34" width="154" height="178" rx="14" fill="#121613" stroke="#5FED83" stroke-width="2"/>
+                <text x="91" y="78" text-anchor="middle" fill="#5FED83" font-size="26" font-weight="800">5,000</text>
+                <text x="91" y="102" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Concurrent Agents</text>
+                <text x="91" y="122" text-anchor="middle" fill="#B6BFB8" font-size="11">hitting one repo</text>
+                <rect x="28" y="144" width="126" height="28" rx="8" fill="#0A2418" stroke="#0FBF3E"/>
+                <text id="infraRateText" x="91" y="162" text-anchor="middle" fill="#8CF2A6" font-size="11" font-weight="800">7,200 writes/sec</text>
+                <text id="infraRateSub" x="91" y="194" text-anchor="middle" fill="#9EECFF" font-size="10">Parallel non-blocking</text>
+
+                <!-- Middle: Compute + Locking -->
+                <rect id="infraComputeBox" x="266" y="34" width="164" height="178" rx="14" fill="#160048" stroke="#C898FD" stroke-width="2"/>
+                <text x="348" y="60" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">Decoupled Compute</text>
+
+                <!-- Per-ref 3 locks -->
+                <g id="perRefLocks">
+                  <rect x="282" y="71" width="132" height="24" rx="6" fill="#0A2418" stroke="#5FED83"/>
+                  <text x="348" y="87" text-anchor="middle" fill="#8CF2A6" font-size="10.5" font-weight="700" font-family="Mona Sans Mono, monospace">lock: refs/main ✓</text>
+                  <rect x="282" y="111" width="132" height="24" rx="6" fill="#0A2418" stroke="#5FED83"/>
+                  <text x="348" y="127" text-anchor="middle" fill="#8CF2A6" font-size="10.5" font-weight="700" font-family="Mona Sans Mono, monospace">lock: refs/pr-42 ✓</text>
+                  <rect x="282" y="151" width="132" height="24" rx="6" fill="#0A2418" stroke="#5FED83"/>
+                  <text x="348" y="167" text-anchor="middle" fill="#8CF2A6" font-size="10.5" font-weight="700" font-family="Mona Sans Mono, monospace">lock: refs/pr-98 ✓</text>
+                  <text x="348" y="198" text-anchor="middle" fill="#9EECFF" font-size="10.5" font-weight="700">3–4× locks · &gt;25% faster TLS</text>
+                </g>
+
+                <!-- Legacy single lock bottleneck (shown when toggled) -->
+                <g id="legacySingleLock" opacity="0">
+                  <rect x="282" y="96" width="132" height="54" rx="9" fill="#500A00" stroke="#FE4C25" stroke-width="2"/>
+                  <text x="348" y="119" text-anchor="middle" fill="#FF8C69" font-size="11" font-weight="800" font-family="Mona Sans Mono, monospace">1 REPO LOCK</text>
+                  <text x="348" y="137" text-anchor="middle" fill="#FFFFFF" font-size="10.5">Writes queued / blocked</text>
+                  <text x="348" y="194" text-anchor="middle" fill="#FF8C69" font-size="10.5" font-weight="700">Contention stalls agents</text>
+                </g>
+
+                <!-- Right: Azure Blob -->
+                <rect x="476" y="34" width="150" height="178" rx="14" fill="#001C4D" stroke="#3094FF" stroke-width="2"/>
+                <text x="551" y="84" text-anchor="middle" fill="#9EECFF" font-size="13" font-weight="800">AZURE BLOB</text>
+                <text x="551" y="108" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Source of Truth</text>
+                <text x="551" y="136" text-anchor="middle" fill="#E4EBE6" font-size="11">Horizontal scaling</text>
+                <text x="551" y="160" text-anchor="middle" fill="#8CF2A6" font-size="11">4× network backhaul</text>
+                <text x="551" y="192" text-anchor="middle" fill="#C898FD" font-size="10.5" font-weight="700">Early 2027 rollout</text>
+
+                <!-- Animated write packets layer -->
+                <g id="infraPacketsLayer" aria-hidden="true"></g>
+              </svg>
+              <div class="infra-chips" data-build-step="1">
+                <span class="mini-chip">Nearly all repos now on Azure</span>
+                <span class="mini-chip">Expanded Actions regions</span>
+                <span class="mini-chip">Built for agent bursts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="source-note">
+            <span>Toggle Per-Ref Lock vs Legacy Single Lock to see why Git was re-architected · Vancouver slides 28–39</span>
+            <span>Infrastructure built for agents</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 09: GITHUB COPILOT FUSION -->
+        <section class="slide fusion-slide" data-title="GitHub Copilot Fusion" data-scenario-stage="🌌 Copilot Fusion">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">Universe · Intelligence</div>
+              <h2 class="section-title"><span class="gradient-text">Copilot Fusion:</span> Frontier quality, half the cost</h2>
+            </div>
+            <div class="slide-index">09</div>
+          </div>
+
+          <div class="fusion-layout">
+            <div class="card fusion-interactive">
+              <div class="fusion-controls-head">
+                <div class="strategy-tabs" role="group" aria-label="Copilot Fusion execution strategy">
+                  <button class="chip-btn is-active" type="button" data-fusion="single" aria-pressed="true">1. Single</button>
+                  <button class="chip-btn" type="button" data-fusion="cascade" aria-pressed="false">2. Cascade</button>
+                  <button class="chip-btn" type="button" data-fusion="critique" aria-pressed="false">3. Critique</button>
+                </div>
+                <span class="fusion-live-pill" id="fusionLivePill">Direct route</span>
+              </div>
+              <div class="fusion-stage" id="fusionStage">
+                <svg class="fusion-svg" id="fusionSvg" viewBox="0 0 560 192" role="img" aria-label="Animated Copilot Fusion token routing diagram across Single, Cascade, and Critique modes">
+                  <rect x="10" y="66" width="110" height="58" rx="12" fill="#121613" stroke="#5FED83" stroke-width="2"/>
+                  <text x="65" y="91" text-anchor="middle" fill="#5FED83" font-size="12" font-weight="800">TASK</text>
+                  <text x="65" y="109" text-anchor="middle" fill="#FFFFFF" font-size="11">Plan · Code · Fix</text>
+
+                  <!-- Routing paths -->
+                  <path id="fPathTop" class="fusion-wire" d="M120 95 C158 95, 162 37, 206 37" stroke="#3094FF" stroke-width="3" fill="none"/>
+                  <path id="fPathMid" class="fusion-wire" d="M120 95 H206" stroke="#C898FD" stroke-width="3" fill="none"/>
+                  <path id="fEscalate" class="fusion-wire" d="M286 60 L286 72" stroke="#9EECFF" stroke-width="3" fill="none"/>
+                  <path id="fCritiqueDrop" class="fusion-wire" d="M286 118 L286 130" stroke="#5FED83" stroke-width="3" fill="none"/>
+                  <path id="fOutTop" class="fusion-wire" d="M366 37 C406 37, 406 95, 438 95" stroke="#3094FF" stroke-width="3" fill="none"/>
+                  <path id="fOutMid" class="fusion-wire" d="M366 95 H438" stroke="#C898FD" stroke-width="3" fill="none"/>
+                  <path id="fOutBot" class="fusion-wire" d="M366 153 C406 153, 406 95, 438 95" stroke="#5FED83" stroke-width="3" fill="none"/>
+
+                  <!-- Full trajectories for animated token packets -->
+                  <path id="trajSingle" d="M120 95 H438" fill="none" stroke="none"/>
+                  <path id="trajCascade" d="M120 95 C158 95, 162 37, 206 37 H286 V95 H438" fill="none" stroke="none"/>
+                  <path id="trajCritique" d="M120 95 H286 V153 H366 C406 153, 406 95, 438 95" fill="none" stroke="none"/>
+
+                  <g id="nodeFast">
+                    <rect x="206" y="14" width="160" height="46" rx="10" fill="#121613" stroke="#3094FF" stroke-width="2"/>
+                    <text x="286" y="34" text-anchor="middle" fill="#9EECFF" font-size="10.5" font-weight="800">FAST / LIGHTWEIGHT</text>
+                    <text x="286" y="50" text-anchor="middle" fill="#FFFFFF" font-size="11">Gemini 3.8 · MAI-Code</text>
+                  </g>
+                  <g id="nodeReason">
+                    <rect x="206" y="72" width="160" height="46" rx="10" fill="#160048" stroke="#C898FD" stroke-width="2"/>
+                    <text x="286" y="92" text-anchor="middle" fill="#C898FD" font-size="10.5" font-weight="800">FRONTIER CODING</text>
+                    <text x="286" y="108" text-anchor="middle" fill="#FFFFFF" font-size="11">GPT-6.1 Sol · Opus 5.5</text>
+                  </g>
+                  <g id="nodeCritic">
+                    <rect x="206" y="130" width="160" height="46" rx="10" fill="#0A2418" stroke="#5FED83" stroke-width="2"/>
+                    <text x="286" y="150" text-anchor="middle" fill="#5FED83" font-size="10.5" font-weight="800">VERIFY / CRITIQUE</text>
+                    <text x="286" y="166" text-anchor="middle" fill="#FFFFFF" font-size="11">Cross-model review</text>
+                  </g>
+
+                  <rect id="fusionResultBox" x="438" y="64" width="112" height="62" rx="12" fill="#121613" stroke="#8CF2A6" stroke-width="2"/>
+                  <text x="494" y="90" text-anchor="middle" fill="#8CF2A6" font-size="12" font-weight="800">RESULT</text>
+                  <text x="494" y="108" text-anchor="middle" fill="#FFFFFF" font-size="11">Best quality/$</text>
+
+                  <!-- Traveling glowing token packets -->
+                  <g id="fusionPacketLayer" aria-hidden="true">
+                    <circle id="fusionToken1" r="6" fill="#5FED83" stroke="#FFFFFF" stroke-width="2" cx="120" cy="95"/>
+                    <circle id="fusionToken2" r="4.5" fill="#C898FD" opacity="0.85" cx="120" cy="95"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="fusion-caption">
+                <strong id="fusionModeTitle">Single: Best-fit model per task</strong>
+                <span id="fusionModeDesc">Routes directly to one optimal model across reasoning, code gen, or debugging.</span>
+              </div>
+            </div>
+
+            <div class="card fusion-bench">
+              <div class="wrapped-card-kicker">ARTIFICIAL ANALYSIS CODING AGENT INDEX</div>
+              <div class="bench-bars">
+                <div class="bench-row">
+                  <div class="bench-label"><span>Copilot Fusion Max</span><strong data-count-target="60" data-count-decimals="0">60</strong></div>
+                  <div class="bench-track"><div class="bench-fill green" style="--pct: 96.7%;"></div></div>
+                </div>
+                <div class="bench-row">
+                  <div class="bench-label"><span>Claude Opus 5.5 Max</span><strong data-count-target="62" data-count-decimals="0">62</strong></div>
+                  <div class="bench-track"><div class="bench-fill muted" style="--pct: 100%;"></div></div>
+                </div>
+              </div>
+              <div class="fusion-delta-grid" data-build-step="1">
+                <div class="delta-card green pop-in" style="--stagger: 0;">
+                  <strong>−50%</strong>
+                  <span>Cost per task</span>
+                </div>
+                <div class="delta-card purple pop-in" style="--stagger: 1;">
+                  <strong>−40%</strong>
+                  <span>Time per task</span>
+                </div>
+              </div>
+              <div class="model-chips">
+                <span>Claude Opus 5.5</span>
+                <span>GPT-6.1 Sol</span>
+                <span>Gemini 3.8 Flash</span>
+                <span>MAI-Code-1.1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="source-note">
+            <span>Click Single, Cascade, or Critique to watch live token routing · Supports cloud &amp; local models</span>
+            <a href="https://blog.github.com/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/" target="_blank" rel="noopener">Fusion benchmarks</a>
+          </div>
+        </section>
+
+        <!-- SLIDE 10: COPILOT APP, PROJECTS & ENTERPRISE ACCESS -->
+        <section class="slide surface-slide" data-title="Copilot App, Projects & Enterprise Access" data-scenario-stage="🌌 Copilot App & Projects">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">Universe · Agentic Workspace</div>
+              <h2 class="section-title">One home for <span class="gradient-text">agents, projects &amp; sessions</span></h2>
+            </div>
+            <div class="slide-index">10</div>
+          </div>
+
+          <div class="surface-grid">
+            <article class="card surface-card">
+              <div class="surface-head">
+                <span class="pillar-tag intelligence">Desktop · Native</span>
+                <h3>GitHub Copilot App</h3>
+              </div>
+              <div class="feature-pill-grid">
+                <div class="f-pill stagger-in" style="--stagger: 0;"><strong>Local + Cloud</strong><span>Parallel sessions</span></div>
+                <div class="f-pill stagger-in" style="--stagger: 1;"><strong>Copilot Fusion</strong><span>Auto model routing</span></div>
+                <div class="f-pill stagger-in" style="--stagger: 2;"><strong>Connectors</strong><span>M365, Jira, Slack</span></div>
+                <div class="f-pill stagger-in" style="--stagger: 3;"><strong>Canvases</strong><span>Visual workspaces</span></div>
+                <div class="f-pill stagger-in" style="--stagger: 4;"><strong>Memories</strong><span>Persistent context</span></div>
+                <div class="f-pill stagger-in" style="--stagger: 5;"><strong>Continuity</strong><span>VS Code ↔ CLI ↔ App</span></div>
+              </div>
+              <div class="continuity-rail" aria-hidden="true">
+                <span class="cont-node">VS Code</span>
+                <span class="cont-wire"><span class="cont-pulse"></span></span>
+                <span class="cont-node">CLI</span>
+                <span class="cont-wire"><span class="cont-pulse delay"></span></span>
+                <span class="cont-node is-home">Copilot App</span>
+              </div>
+            </article>
+
+            <article class="card surface-card">
+              <div class="surface-head">
+                <span class="pillar-tag velocity">Multi-Repo · Parallel</span>
+                <h3>Copilot Projects</h3>
+              </div>
+              <svg class="projects-svg" id="projectsSvg" viewBox="0 0 460 166" role="img" aria-label="Copilot Projects dispatching parallel agent sessions across repo-api, repo-web, and repo-infra with live progress bars">
+                <rect x="10" y="52" width="126" height="62" rx="12" fill="#160048" stroke="#C898FD" stroke-width="2"/>
+                <text x="73" y="78" text-anchor="middle" fill="#C898FD" font-size="11" font-weight="800">PROJECT GOAL</text>
+                <text x="73" y="97" text-anchor="middle" fill="#FFFFFF" font-size="11">Direct outcomes</text>
+
+                <path id="projPath0" class="flow-path" d="M136 83 C180 83, 186 28, 228 28" stroke="#5FED83" stroke-width="2.5" fill="none"/>
+                <path id="projPath1" class="flow-path" d="M136 83 H228" stroke="#C898FD" stroke-width="2.5" fill="none"/>
+                <path id="projPath2" class="flow-path" d="M136 83 C180 83, 186 138, 228 138" stroke="#3094FF" stroke-width="2.5" fill="none"/>
+
+                <!-- Repo lane 1 -->
+                <rect x="228" y="6" width="222" height="44" rx="9" fill="#121613" stroke="#5FED83"/>
+                <text x="242" y="24" fill="#FFFFFF" font-size="11.5" font-weight="700">repo-api · Agent 1</text>
+                <text id="projState0" x="438" y="24" text-anchor="end" fill="#5FED83" font-size="10" font-weight="800" font-family="Mona Sans Mono, monospace">PR Ready ✓</text>
+                <rect x="242" y="33" width="194" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+                <rect class="proj-bar bar-a" x="242" y="33" width="194" height="6" rx="3" fill="#5FED83"/>
+
+                <!-- Repo lane 2 -->
+                <rect x="228" y="61" width="222" height="44" rx="9" fill="#121613" stroke="#C898FD"/>
+                <text x="242" y="79" fill="#FFFFFF" font-size="11.5" font-weight="700">repo-web · Agent 2</text>
+                <text id="projState1" x="438" y="79" text-anchor="end" fill="#C898FD" font-size="10" font-weight="800" font-family="Mona Sans Mono, monospace">Coding…</text>
+                <rect x="242" y="88" width="194" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+                <rect class="proj-bar bar-b" x="242" y="88" width="194" height="6" rx="3" fill="#C898FD"/>
+
+                <!-- Repo lane 3 -->
+                <rect x="228" y="116" width="222" height="44" rx="9" fill="#121613" stroke="#3094FF"/>
+                <text x="242" y="134" fill="#FFFFFF" font-size="11.5" font-weight="700">repo-infra · Agent 3</text>
+                <text id="projState2" x="438" y="134" text-anchor="end" fill="#9EECFF" font-size="10" font-weight="800" font-family="Mona Sans Mono, monospace">Testing…</text>
+                <rect x="242" y="143" width="194" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+                <rect class="proj-bar bar-c" x="242" y="143" width="194" height="6" rx="3" fill="#3094FF"/>
+
+                <g id="projPacketsLayer" aria-hidden="true"></g>
+              </svg>
+              <p class="surface-tldr">Stop babysitting single prompts — direct parallel agent work across repos.</p>
+            </article>
+          </div>
+
+          <div class="enterprise-strip" data-build-step="1">
+            <span class="ent-badge">BIG LICENSING UPDATE</span>
+            <strong>GitHub Enterprise now includes Copilot access</strong>
+            <span>Use Copilot App, Code Review &amp; Automations with AI Credits — no separate seat gate.</span>
+          </div>
+
+          <div class="source-note">
+            <span>GitHub Universe 2026 (Vancouver slides 20, 22, 26, 40)</span>
+            <span>Outcome-first developer experience</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 11: AI SCANNING, SUPPLY CHAIN & AGENTIC WORKFLOWS GA -->
+        <section class="slide quality-aw-slide" data-title="AI Security, Supply Chain & Agentic Workflows GA" data-scenario-stage="🌌 Quality & Agentic Workflows GA">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">Universe · Quality &amp; Automation</div>
+              <h2 class="section-title">AI quality gates + <span class="gradient-text">Agentic Workflows GA</span></h2>
+            </div>
+            <div class="slide-index">11</div>
+          </div>
+
+          <div class="split-two">
+            <article class="card quality-panel">
+              <div class="scan-beam" aria-hidden="true"></div>
+              <div class="surface-head">
+                <span class="pillar-tag quality">Security &amp; Supply Chain</span>
+                <h3>Ship fast without shipping bugs</h3>
+              </div>
+              <div class="quality-list">
+                <div class="q-item stagger-in" style="--stagger: 0;">
+                  <strong data-count-target="200" data-count-suffix="M+" data-count-decimals="0">200M+</strong>
+                  <span>Copilot Code Review + <b>Code Review Max</b> (top ReviewBench F1)</span>
+                  <em class="q-status">Max F1 ✓</em>
+                </div>
+                <div class="q-item stagger-in" style="--stagger: 1;">
+                  <strong>AI Security Scans</strong>
+                  <span>AI vulnerability detection + <b>Agentic Autofix</b> PR patches</span>
+                  <em class="q-status">Autofix ✓</em>
+                </div>
+                <div class="q-item stagger-in" style="--stagger: 2;">
+                  <strong>AI Secret Detection</strong>
+                  <span>Catch leaked tokens &amp; custom secrets before push</span>
+                  <em class="q-status">Blocked ✓</em>
+                </div>
+                <div class="q-item stagger-in" style="--stagger: 3;">
+                  <strong>Supply Chain GA</strong>
+                  <span><b>Actions Workflow Lockfiles GA</b> · Agent Merge · Stacked PRs</span>
+                  <em class="q-status">Pinned GA</em>
+                </div>
+              </div>
+            </article>
+
+            <article class="card aw-panel">
+              <div class="surface-head">
+                <span class="pillar-tag velocity">GA · Oct 28, 2026</span>
+                <h3>GitHub Agentic Workflows</h3>
+              </div>
+              <div class="aw-pipeline">
+                <div class="aw-conduit" aria-hidden="true"><span class="aw-pulse"></span></div>
+                <div class="aw-step"><span>01</span><div><strong>Markdown Intent</strong><small>Natural language + frontmatter guardrails</small></div></div>
+                <div class="aw-step" data-build-step="1"><span>02</span><div><strong>Deterministic Prep</strong><small>Code filters triggers &amp; gathers facts first</small></div></div>
+                <div class="aw-step is-sandbox" data-build-step="2"><span>03</span><div><strong>Sandboxed Agent</strong><small>Read-only · ARC &amp; Docker-in-Docker · multi-model</small></div><em class="sandbox-chip">READ-ONLY</em></div>
+                <div class="aw-step" data-build-step="3"><span>04</span><div><strong>Safe Outputs → PR</strong><small>Threat checks · <code>gh aw forecast</code> · human merge</small></div></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="source-note">
+            <span>GitHub Agentic Workflows GA &amp; Actions Workflow Lockfiles GA announced Oct 28, 2026</span>
+            <a href="https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/" target="_blank" rel="noopener">GH-AW GA Changelog</a>
+          </div>
+        </section>
+
+        <!-- SLIDE 12: 2027 YEAR OF SECURITY — ARTEX PROOF -->
+        <section class="slide security-threat-slide" data-title="2027: Threats Went Agentic" data-scenario-stage="🛡️ 2027: Year of Security">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow danger-eyebrow">2027: The Year of Security · Wake-Up Call</div>
+              <h2 class="section-title">Attackers went agentic: <span class="gradient-danger">breach in &lt; 3 hours</span></h2>
+            </div>
+            <div class="slide-index">12</div>
+          </div>
+
+          <div class="threat-layout">
+            <div class="card breach-clock-card">
+              <div class="clock-head">
+                <div class="clock-head-left">
+                  <span class="danger-badge">STORM-0940 · ARTEX AI</span>
+                  <div class="breach-timer" id="breachTimer" aria-label="Elapsed breach clock">02:47</div>
+                </div>
+                <button class="small-button" id="replayBreach" type="button" title="Replay breach timeline">↻ Replay clock</button>
+              </div>
+              <svg class="breach-svg" id="breachSvg" viewBox="0 0 480 128" role="img" aria-label="Animated ARTEX AI breach timeline racing from 00:00 recon to privileged cloud access in under 3 hours">
+                <line x1="36" y1="48" x2="444" y2="48" stroke="#353D37" stroke-width="5" stroke-linecap="round"/>
+                <line id="breachProgressLine" class="breach-progress" x1="36" y1="48" x2="444" y2="48" stroke="#FE4C25" stroke-width="5" stroke-linecap="round"/>
+
+                <g class="breach-node" data-breach-idx="0">
+                  <circle class="breach-ring" cx="48" cy="48" r="16" stroke="#F08A3A" stroke-width="2"/>
+                  <circle cx="48" cy="48" r="10" fill="#F08A3A" stroke="#000" stroke-width="3"/>
+                </g>
+                <g class="breach-node" data-breach-idx="1">
+                  <circle class="breach-ring" cx="178" cy="48" r="16" stroke="#FE4C25" stroke-width="2"/>
+                  <circle cx="178" cy="48" r="10" fill="#FE4C25" stroke="#000" stroke-width="3"/>
+                </g>
+                <g class="breach-node" data-breach-idx="2">
+                  <circle class="breach-ring" cx="308" cy="48" r="16" stroke="#FE4C25" stroke-width="2"/>
+                  <circle cx="308" cy="48" r="10" fill="#FE4C25" stroke="#000" stroke-width="3"/>
+                </g>
+                <g class="breach-node" data-breach-idx="3">
+                  <circle class="breach-ring is-critical" cx="436" cy="48" r="18" stroke="#FE4C25" stroke-width="2.5"/>
+                  <circle class="pulse-danger" cx="436" cy="48" r="11.5" fill="#FE4C25" stroke="#FFF" stroke-width="3"/>
+                </g>
+
+                <text x="48" y="22" text-anchor="middle" fill="#F4A876" font-size="11" font-weight="800">00:00</text>
+                <text x="178" y="22" text-anchor="middle" fill="#F08A3A" font-size="11" font-weight="800">00:45</text>
+                <text x="308" y="22" text-anchor="middle" fill="#FE4C25" font-size="11" font-weight="800">01:45</text>
+                <text x="436" y="22" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">&lt; 03:00</text>
+                <text x="48" y="82" text-anchor="middle" fill="#E4EBE6" font-size="11" font-weight="700">Auto Recon</text>
+                <text x="178" y="82" text-anchor="middle" fill="#E4EBE6" font-size="11" font-weight="700">Secret Hunt</text>
+                <text x="308" y="82" text-anchor="middle" fill="#E4EBE6" font-size="11" font-weight="700">Supply Chain</text>
+                <text x="436" y="82" text-anchor="middle" fill="#FE4C25" font-size="11" font-weight="800">Cloud Admin</text>
+                <text x="240" y="114" text-anchor="middle" fill="#B6BFB8" font-size="11">Runs 24/7 — nights, weekends, and holidays</text>
+              </svg>
+              <ul class="tldr-bullets" data-build-step="1">
+                <li><strong>Open-source AI pentest agents</strong> scan repos for exposed secrets &amp; OAuth gaps.</li>
+                <li><strong>Machine-speed exploitation</strong> breaks manual end-of-sprint security reviews.</li>
+                <li><strong>CSI imperative:</strong> meet agentic offense with automated AppSecDevOps defense.</li>
+              </ul>
+            </div>
+
+            <div class="evidence-stack">
+              <button class="evidence-thumb zoom-trigger stagger-in" style="--stagger: 1;" type="button" data-zoom-src="./assets/artex-ms-blog.png" data-zoom-alt="Microsoft Security Blog Oct 21: AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise">
+                <img src="./assets/artex-ms-blog.png" alt="Microsoft Security Research blog: AI-driven nation-state campaign using ARTEX enables supply chain compromise">
+                <span class="zoom-pill">🔍 Zoom · MS Security Oct 21</span>
+              </button>
+              <button class="evidence-thumb zoom-trigger stagger-in" style="--stagger: 2;" type="button" data-zoom-src="./assets/artex-fbi-news.png" data-zoom-alt="TechCrunch Nov 16, 2026: FBI says Artex AI open source hacking tool used to breach networks in under three hours">
+                <img src="./assets/artex-fbi-news.png" alt="FBI says Artex AI open source hacking tool used to breach networks in under three hours">
+                <span class="zoom-pill">🔍 Zoom · FBI Alert Nov 16</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="source-note">
+            <span>Click Replay clock to re-run the &lt;3 hr attack timeline · Click either article to zoom</span>
+            <a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/" target="_blank" rel="noopener">Microsoft Security Blog</a>
+          </div>
+        </section>
+
+        <!-- SLIDE 13: MAKING SECURE CODE THE DEFAULT -->
+        <section class="slide appsec-slide" data-title="Secure by Default: AppSecDevOps" data-scenario-stage="🛡️ Secure by Default">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">2027: AppSecDevOps Strategy</div>
+              <h2 class="section-title">Make secure code <span class="gradient-text">the default, not a bottleneck</span></h2>
+            </div>
+            <div class="heading-right">
+              <button class="small-button" id="playAppsecLoop" type="button" title="Walk through all 4 security stages">▶ Play SDLC loop</button>
+              <div class="slide-index">13</div>
+            </div>
+          </div>
+
+          <div class="stage-selector" role="group" aria-label="AppSecDevOps lifecycle stages">
+            <button class="stage-pill is-active" type="button" data-appsec="local" aria-pressed="true"><span>01</span> Local Dev</button>
+            <button class="stage-pill" type="button" data-appsec="pr" aria-pressed="false"><span>02</span> Pull Request</button>
+            <button class="stage-pill" type="button" data-appsec="supply" aria-pressed="false"><span>03</span> Supply Chain</button>
+            <button class="stage-pill" type="button" data-appsec="runtime" aria-pressed="false"><span>04</span> Cloud Runtime</button>
+          </div>
+
+          <div class="appsec-rail-wrap" aria-hidden="true">
+            <svg class="appsec-rail-svg" id="appsecRailSvg" viewBox="0 0 1120 44" fill="none">
+              <line x1="140" y1="22" x2="980" y2="22" stroke="rgba(255,255,255,0.16)" stroke-width="4" stroke-linecap="round"/>
+              <line id="appsecRailFill" x1="140" y1="22" x2="980" y2="22" stroke="#5FED83" stroke-width="4" stroke-linecap="round"/>
+              <g id="appsecShieldDot" class="appsec-shield-dot" transform="translate(140, 22)">
+                <circle class="shield-ripple" r="15" stroke="#5FED83" stroke-width="2" fill="none"/>
+                <circle r="8.5" fill="#5FED83" stroke="#000000" stroke-width="2.5"/>
+              </g>
+              <circle cx="140" cy="22" r="5" fill="#9EECFF"/>
+              <circle cx="420" cy="22" r="5" fill="#9EECFF"/>
+              <circle cx="700" cy="22" r="5" fill="#9EECFF"/>
+              <circle cx="980" cy="22" r="5" fill="#9EECFF"/>
+            </svg>
+          </div>
+
+          <div class="appsec-detail-grid">
+            <article class="card appsec-spotlight" id="appsecSpotlight">
+              <div class="appsec-spot-head">
+                <span class="pillar-tag quality" id="appsecKicker">01 · BEFORE COMMIT</span>
+                <span class="intercept-pill" id="appsecIntercept">🛡️ Secret Blocked</span>
+              </div>
+              <h3 id="appsecTitle">Fix issues while code is still warm</h3>
+              <p id="appsecBody">Run /security-review in Copilot App or CLI and block leaked credentials via MCP secret scanning before code ever leaves your laptop.</p>
+              <div class="appsec-controls-row" id="appsecChips"></div>
+            </article>
+
+            <div class="card appsec-metrics-card">
+              <div class="wrapped-card-kicker">BUILDER PROMISE</div>
+              <div class="promise-list">
+                <div class="promise-item stagger-in" style="--stagger: 0;"><strong>Zero new tabs</strong><span>Security lives inside IDE, CLI &amp; PRs</span></div>
+                <div class="promise-item stagger-in" style="--stagger: 1;"><strong>Auto-remediation</strong><span>Agentic Autofix proposes ready patches</span></div>
+                <div class="promise-item stagger-in" style="--stagger: 2;"><strong>Risk-ranked</strong><span>Runtime context prioritizes real exposure</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="source-note">
+            <span>Click any SDLC stage or Play SDLC loop to watch automated interception shift left</span>
+            <a href="https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security" target="_blank" rel="noopener">GitHub Advanced Security</a>
+          </div>
+        </section>
+
+        <!-- SLIDE 14: GOING BEYOND GITHUB — MICROSOFT FOUNDRY -->
+        <section class="slide foundry-slide" data-title="Going Beyond GitHub: Microsoft Foundry" data-scenario-stage="🤖 Microsoft Foundry + Copilot">
+          <div class="section-heading compact">
+            <div class="foundry-heading-wrap">
+              <div class="eyebrow">2027 Expansion · Secure AI Apps</div>
+              <h2 class="section-title">Beyond GitHub: <span class="gradient-foundry">Microsoft Foundry + Copilot</span></h2>
+            </div>
+            <div class="heading-right">
+              <img class="foundry-lockup" src="./assets/microsoft-foundry-lockup.png" alt="Microsoft Foundry">
+              <div class="slide-index">14</div>
+            </div>
+          </div>
+
+          <div class="foundry-flow-card card">
+            <svg class="foundry-svg" id="foundrySvg" viewBox="0 0 1120 146" role="img" aria-label="Closed-loop architecture from GitHub azure.yaml and eval.yaml through Copilot plus GHAS and GitHub Actions OIDC evaluation gates to Microsoft Foundry with production traces looping back to Git">
+              <path id="foundryForward" class="flow-path" d="M240 54 H876" stroke="#5FED83" stroke-width="3" fill="none"/>
+              <path id="foundryFeedback" class="flow-path feedback-arc" d="M994 98 C994 136, 124 136, 124 98" stroke="#9EECFF" stroke-width="2.2" fill="none"/>
+
+              <rect x="8" y="10" width="232" height="88" rx="14" fill="#121613" stroke="#5FED83" stroke-width="2"/>
+              <text x="124" y="42" text-anchor="middle" fill="#5FED83" font-size="12" font-weight="800">01 · DECLARE IN GIT</text>
+              <text x="124" y="64" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">azure.yaml + eval.yaml</text>
+              <text x="124" y="84" text-anchor="middle" fill="#B6BFB8" font-size="11">Versioned models, tools &amp; agents</text>
+
+              <rect x="292" y="10" width="240" height="88" rx="14" fill="#160048" stroke="#C898FD" stroke-width="2"/>
+              <text x="412" y="42" text-anchor="middle" fill="#C898FD" font-size="12" font-weight="800">02 · BUILD &amp; SECURE</text>
+              <text x="412" y="64" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Copilot + GHAS</text>
+              <text x="412" y="84" text-anchor="middle" fill="#E4EBE6" font-size="11">MCP tools, /security-review &amp; CodeQL</text>
+
+              <rect x="584" y="10" width="240" height="88" rx="14" fill="#121613" stroke="#F08A3A" stroke-width="2"/>
+              <text x="704" y="42" text-anchor="middle" fill="#F08A3A" font-size="12" font-weight="800">03 · EVALUATE &amp; GATE</text>
+              <text x="704" y="64" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">GitHub Actions (OIDC)</text>
+              <text x="704" y="84" text-anchor="middle" fill="#8CF2A6" font-size="11" font-weight="700">Quality + Safety Pass ✓</text>
+
+              <rect x="876" y="10" width="236" height="88" rx="14" fill="#001C4D" stroke="#3094FF" stroke-width="2"/>
+              <text x="994" y="42" text-anchor="middle" fill="#9EECFF" font-size="12" font-weight="800">04 · OPERATE AT SCALE</text>
+              <text x="994" y="64" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Microsoft Foundry</text>
+              <text x="994" y="84" text-anchor="middle" fill="#E4EBE6" font-size="11">Guardrails, model routing &amp; tracing</text>
+
+              <rect x="424" y="116" width="272" height="22" rx="11" fill="#080D18" stroke="rgba(158,236,255,0.45)"/>
+              <text x="560" y="131" text-anchor="middle" fill="#9EECFF" font-size="10.5" font-weight="700" font-family="Mona Sans Mono, monospace">← Production traces refresh eval.yaml</text>
+
+              <g id="foundryPacketsLayer" aria-hidden="true">
+                <circle id="foundryFwdDot" r="5.5" fill="#5FED83" stroke="#FFFFFF" stroke-width="1.8" cx="240" cy="54"/>
+                <circle id="foundryBackDot" r="5" fill="#9EECFF" stroke="#001C4D" stroke-width="1.5" cx="994" cy="98"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="foundry-switch-row">
+            <div class="filter-bar" role="group" aria-label="Foundry focus view">
+              <button class="chip-btn is-active" type="button" data-foundry="delivery" aria-pressed="true">Code-First Agent Delivery</button>
+              <button class="chip-btn" type="button" data-foundry="guardrails" aria-pressed="false">Security &amp; Eval Guardrails</button>
+            </div>
+            <div class="foundry-cards-three" id="foundryCards"></div>
+          </div>
+
+          <div class="source-note">
+            <span>Unified <code>azure.yaml</code> + GitHub Actions OIDC + Foundry offline/online evaluations</span>
+            <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/azure-yaml-reference" target="_blank" rel="noopener">Microsoft Learn · Foundry</a>
+          </div>
+        </section>
+
+        <!-- SLIDE 15: 2027 ROADMAP & NEXT SESSIONS -->
+        <section class="slide roadmap-slide" data-title="2027 Roadmap & Next Sessions" data-scenario-stage="🗺️ 2027 Roadmap">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">CSI Build Days · 2027 Preview</div>
+              <h2 class="section-title">What’s queued up for <span class="gradient-text">Q1–Q2 2027</span></h2>
+            </div>
+            <div class="slide-index">15</div>
+          </div>
+
+          <div class="filter-bar" id="roadmapFilterBar" role="group" aria-label="Filter 2027 sessions by track"></div>
+
+          <div class="roadmap-rail" id="roadmapRail" aria-hidden="true">
+            <div class="roadmap-rail-line"><span class="roadmap-rail-progress"></span></div>
+            <div class="roadmap-nodes" id="roadmapNodes"></div>
+          </div>
+
+          <div class="roadmap-grid" id="roadmapGrid"></div>
+
+          <div class="source-note">
+            <span>Proposed lineup — editable in <code>data/roadmap-2027.json</code> · Vote on topics after today’s wrap-up</span>
+            <span>CSI Build Days 2027</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 16: CLOSING — HAPPY HOLIDAYS -->
+        <section class="slide closing-slide" data-title="Ship Safely & Happy Holidays" data-scenario-stage="🎄 git tag v2026-wrapped">
+          <div class="closing-layout">
+            <figure class="closing-art stagger-in" style="--stagger: 0;">
+              <img src="./assets/hero-build-days.png" alt="Microsoft, GitHub, and Constellation Software Inc. Build Days banner">
+              <div class="hero-sheen" aria-hidden="true"></div>
+            </figure>
+            <div class="closing-copy">
+              <div class="tag-stamp stagger-in" style="--stagger: 1;">
+                <span class="tag-dot" aria-hidden="true"></span>
+                <code>git tag v2026-wrapped ✓</code>
+              </div>
+              <h2 class="section-title stagger-in" style="--stagger: 2;">Happy Holidays, <span class="gradient-holiday">CSI Builders!</span> 🎄🚀</h2>
+              <div class="next-actions">
+                <article class="card action-item">
+                  <span>01</span>
+                  <div><strong>Try before the freeze</strong><p>Open Copilot App + Fusion and run <code>/security-review</code>.</p></div>
+                </article>
+                <article class="card action-item" data-build-step="1">
+                  <span>02</span>
+                  <div><strong>Shape 2027 Build Days</strong><p>Drop your Security, GH-AW &amp; Foundry topic requests.</p></div>
+                </article>
+                <article class="card action-item" data-build-step="2">
+                  <span>03</span>
+                  <div><strong>See you in Jan 2027</strong><p>Kicking off <em>The Year of Security</em> live across CSI.</p></div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="source-note">
+            <span>Freeze prod responsibly · Press <code>Home</code> to restart · <code>Sources</code> for all citations</span>
+            <span>Microsoft · GitHub · Constellation Software Inc.</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- SPEAKER NOTES DRAWER -->
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes" hidden>
+      <div class="notes-header">
+        <div>
+          <span class="notes-badge">SPEAKER NOTES</span>
+          <strong id="notesSlideTitle">Holiday 2026 Wrap-Up Special</strong>
+        </div>
+        <button class="small-button" id="closeNotes" type="button" aria-label="Close speaker notes">Close (N)</button>
+      </div>
+      <div class="notes-body" id="notesBody"></div>
+    </aside>
+
+    <footer class="controls">
+      <button class="nav-button" id="previousButton" type="button" aria-label="Previous slide">&lt;</button>
+      <div class="progress-wrap">
+        <div class="dot-nav" id="dotNav" aria-label="Slide navigation"></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="slide-count" id="slideCount">01 / 16</div>
+        <div class="build-count" id="buildCount"></div>
+      </div>
+      <button class="nav-button" id="nextButton" type="button" aria-label="Next slide">&gt;</button>
+    </footer>
+  </div>
+
+  <!-- SOURCES DIALOG -->
+  <dialog id="sourcesDialog" aria-labelledby="sourcesTitle">
+    <div class="card dialog-card">
+      <div class="dialog-head">
+        <h2 id="sourcesTitle">Sources &amp; Data Provenance</h2>
+        <button class="small-button" id="closeSources" type="button">Close</button>
+      </div>
+      <ul class="sources-list">
+        <li><strong>GitHub Octoverse 2026:</strong> <a href="https://octoverse.github.com/" target="_blank" rel="noopener">octoverse.github.com</a> &amp; <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener">GitHub Blog Oct 28, 2026</a></li>
+        <li><strong>GitHub Universe 2026:</strong> <a href="https://blog.github.com/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/" target="_blank" rel="noopener">Universe 2026 Announcement</a> · <a href="https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/" target="_blank" rel="noopener">Agentic Workflows GA</a> · Vancouver on the Road deck</li>
+        <li><strong>ARTEX / Storm-0940 Security:</strong> <a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/" target="_blank" rel="noopener">Microsoft Security Blog (Oct 21, 2026)</a> &amp; <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener">Defender Guide (Nov 25, 2026)</a></li>
+        <li><strong>Microsoft Foundry as Code:</strong> <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/azure-yaml-reference" target="_blank" rel="noopener">Unified azure.yaml Reference</a></li>
+        <li><strong>CSI 2026 Wrapped &amp; 2027 Roadmap:</strong> Organizer-provided CSI metrics in <code>data/wrapped-2026.json</code> and proposed lineup in <code>data/roadmap-2027.json</code>. Full list in <a href="./sources.md" target="_blank" rel="noopener">sources.md</a>.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- IMAGE LIGHTBOX DIALOG -->
+  <dialog id="lightboxDialog" class="lightbox-dialog" aria-label="Zoomed visual preview">
+    <div class="lightbox-shell">
+      <div class="lightbox-head">
+        <span id="lightboxCaption">Visual preview</span>
+        <button class="small-button" id="closeLightbox" type="button">Close (Esc)</button>
+      </div>
+      <img id="lightboxImage" src="./assets/hero-holiday.png" alt="">
+    </div>
+  </dialog>
+
+  <script type="module" src="./deck.js"></script>
+</body>
+</html>
