@@ -402,3 +402,77 @@ test("GHAS deck demos and complete release explorer remain available", async ({ 
   await expect(page.locator(".changelog-entry")).toHaveCount(79);
   await expect(page.locator("#changelogSummary")).toContainText("79 of 79 updates");
 });
+
+test("CSI Build Days Holiday 2026 Wrapped and interactive controls work", async ({ page }) => {
+  await page.goto("/decks/csi-build-days-2026/");
+
+  await expect(page.locator(".slide")).toHaveCount(16);
+
+  // Speaker Notes drawer toggles with keyboard N and updates per slide
+  await page.keyboard.press("n");
+  await expect(page.locator("#notesDrawer")).toBeVisible();
+  await expect(page.locator("#notesSlideTitle")).toContainText("Holiday 2026 Wrap-Up Special");
+  await page.keyboard.press("n");
+  await expect(page.locator("#notesDrawer")).toBeHidden();
+
+  // Slide 2: Build-synced git graph advances HEAD commit-by-commit
+  await page.getByRole("button", { name: /Go to slide 2: Release Notes/ }).click();
+  await expect(page.locator("#agendaHeadTag")).toHaveAttribute("transform", "translate(120, 0)");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#agendaHeadTag")).toHaveAttribute("transform", "translate(360, 0)");
+
+  // Slide 3: Octoverse hockey stick SVG charts hydrated & replayable
+  await page.getByRole("button", { name: /Go to slide 3: GitHub 2026 Wrapped: Hockey Stick Year/ }).click();
+  await expect(page.locator("#hockeyGrid .hockey-card")).toHaveCount(3);
+  await expect(page.locator("#hockeyGrid")).toContainText("Merged PRs / month");
+  await expect(page.locator("#annualStrip")).toContainText("34.3B");
+  await page.locator("#replayHockey").click();
+
+  // Slide 5 & 6: Real CSI Wrapped stats hydrated
+  await page.getByRole("button", { name: /Go to slide 5: CSI 2026 Wrapped: Our Community/ }).click();
+  await expect(page.locator("#csiCommunityGrid")).toContainText("Toronto");
+  await page.getByRole("button", { name: /Go to slide 6: CSI 2026 Wrapped: Platform Wins/ }).click();
+  await expect(page.locator("#csiWinsGrid")).toContainText("30+");
+
+  // Slide 7: Universe pillar filter
+  await page.getByRole("button", { name: /Go to slide 7: GitHub Universe 2026 TL;DR/ }).click();
+  await page.locator('[data-pillar="quality"]').click();
+  await expect(page.locator("#universeRadarGrid .radar-card.is-highlight")).toHaveCount(3);
+
+  // Slide 8: Infra Per-Ref Lock vs Legacy Single Lock toggle
+  await page.getByRole("button", { name: /Go to slide 8: GitHub Infrastructure Scale/ }).click();
+  await page.locator('[data-infra-mode="legacy"]').click();
+  await expect(page.locator("#infraDiagramCard")).toHaveAttribute("data-mode", "legacy");
+  await expect(page.locator("#infraRateText")).toHaveText("~40 writes/sec");
+  await page.locator('[data-infra-mode="per-ref"]').click();
+  await expect(page.locator("#infraRateText")).toHaveText("7,200 writes/sec");
+
+  // Slide 9: Copilot Fusion strategy switcher + live mode badge
+  await page.getByRole("button", { name: /Go to slide 9: GitHub Copilot Fusion/ }).click();
+  await page.locator('[data-fusion="critique"]').click();
+  await expect(page.locator("#fusionModeTitle")).toContainText("Critique");
+  await expect(page.locator("#fusionLivePill")).toContainText("Critique Verified");
+
+  // Slide 12: ARTEX breach stopwatch replay + screenshot lightbox
+  await page.getByRole("button", { name: /Go to slide 12: 2027: Threats Went Agentic/ }).click();
+  await page.locator("#replayBreach").click();
+  await expect(page.locator("#breachTimer")).toBeVisible();
+  await page.locator(".evidence-thumb").first().click();
+  await expect(page.locator("#lightboxDialog")).toBeVisible();
+  await page.locator("#closeLightbox").click();
+  await expect(page.locator("#lightboxDialog")).toBeHidden();
+
+  // Slide 13: AppSecDevOps lifecycle switcher + shield rail & Play loop
+  await page.getByRole("button", { name: /Go to slide 13: Secure by Default: AppSecDevOps/ }).click();
+  await page.locator('[data-appsec="supply"]').click();
+  await expect(page.locator("#appsecChips")).toContainText("Workflow Lockfiles GA");
+  await expect(page.locator("#appsecIntercept")).toContainText("Lockfile Pinned");
+  await page.locator("#playAppsecLoop").click();
+  await expect(page.locator("#playAppsecLoop")).toContainText("Stop loop");
+  await page.locator("#playAppsecLoop").click();
+
+  // Slide 15: 2027 Roadmap track filter
+  await page.getByRole("button", { name: /Go to slide 15: 2027 Roadmap & Next Sessions/ }).click();
+  await page.locator('[data-roadmap-track="Security"]').click();
+  await expect(page.locator("#roadmapGrid .roadmap-card:not(.is-hidden)")).toHaveCount(2);
+});

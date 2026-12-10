@@ -1,0 +1,162 @@
+{
+  "github2026": {
+    "edition": "GitHub Octoverse 2026",
+    "headline": "The year developer activity went vertical",
+    "hockeySticks": [
+      {
+        "id": "prs",
+        "value": "220M",
+        "target": 220,
+        "suffix": "M",
+        "decimals": 0,
+        "label": "Merged PRs / month",
+        "peakNote": "1.3B merged PRs in 2026 · 3.5M/day",
+        "accent": "green",
+        "yTicks": ["200M", "150M", "100M", "50M", "0M"],
+        "points": [28, 30, 27, 29, 31, 29, 32, 32, 35, 37, 37, 42, 46, 47, 51, 58, 62, 64, 71, 78, 82, 101, 108, 128, 141, 162, 182, 220]
+      },
+      {
+        "id": "commits",
+        "value": "7.38B",
+        "target": 7.38,
+        "suffix": "B",
+        "decimals": 2,
+        "label": "Commits / month",
+        "peakNote": "34.3B total commits · 3× in 2 years",
+        "accent": "magenta",
+        "yTicks": ["6B", "4B", "2B", "0B"],
+        "points": [0.42, 0.42, 0.41, 0.43, 0.43, 0.42, 0.48, 0.50, 0.51, 0.56, 0.58, 0.62, 0.72, 0.78, 0.96, 1.05, 1.22, 1.38, 1.56, 1.72, 1.98, 2.25, 2.55, 3.02, 5.15, 7.38]
+      },
+      {
+        "id": "repos",
+        "value": "30.3M",
+        "target": 30.3,
+        "suffix": "M",
+        "decimals": 1,
+        "label": "New repos / month",
+        "peakNote": "55% of post-June commits in brand-new repos",
+        "accent": "orange",
+        "yTicks": ["30M", "20M", "10M", "0M"],
+        "points": [5.1, 5.6, 5.3, 4.7, 5.3, 5.8, 5.1, 5.1, 6.0, 6.2, 5.6, 6.0, 6.9, 6.9, 6.5, 7.1, 8.3, 8.4, 8.1, 9.3, 10.6, 10.9, 10.9, 12.1, 14.0, 14.6, 14.7, 15.6, 18.0, 19.8, 21.8, 23.0, 30.3]
+      }
+    ],
+    "annualStrip": [
+      { "stat": "34.3B", "label": "Commits (3× in 2 yrs)" },
+      { "stat": "17.9B", "label": "Pushes (>2024 + 2025)" },
+      { "stat": "1.3B", "label": "Merged PRs (3.5M/day)" },
+      { "stat": "45.4B", "label": "Actions jobs (1,440/sec)" }
+    ],
+    "inflectionCards": [
+      {
+        "badge": "Global Scale",
+        "value": "225M+",
+        "label": "Developers on GitHub",
+        "detail": "2.5B public contributions (>2× 2025)",
+        "tone": "green"
+      },
+      {
+        "badge": "Agentic PRs",
+        "value": "40%+",
+        "label": "PRs start with an agent draft",
+        "detail": "Jumped from 17% in March → 40%+ by Sept",
+        "tone": "purple"
+      },
+      {
+        "badge": "8× Velocity",
+        "value": "8×",
+        "label": "Commits w/ agent config files",
+        "detail": "New repos w/ agent config vs. without",
+        "tone": "magenta"
+      },
+      {
+        "badge": "Multi-Model",
+        "value": "61%",
+        "label": "Copilot devs use 2+ models",
+        "detail": "55% use agentic features (up from 35%)",
+        "tone": "cyan"
+      },
+      {
+        "badge": "Security Automation",
+        "value": "30M+",
+        "label": "Dependabot PRs merged",
+        "detail": "~2× 2025 pace keeping deps patched",
+        "tone": "orange"
+      }
+    ],
+    "topLanguages": [
+      { "rank": "01", "name": "TypeScript", "delta": "+3.62M / mo", "share": 100, "accent": "cyan" },
+      { "rank": "02", "name": "Python", "delta": "+3.23M / mo", "share": 89, "accent": "green" },
+      { "rank": "03", "name": "JavaScript", "delta": "+1.82M / mo", "share": 50, "accent": "orange" }
+    ]
+  },
+  "csi2026": {
+    "edition": "CSI 2026 Wrapped",
+    "communityStats": [
+      {
+        "tag": "TOP CROWD",
+        "value": "~1,500",
+        "target": 1500,
+        "prefix": "~",
+        "suffix": "",
+        "label": "Developers joined & RSVP'd",
+        "detail": "Across Build Days sessions in 2026",
+        "tone": "green"
+      },
+      {
+        "tag": "ON REPEAT",
+        "value": "12+",
+        "target": 12,
+        "prefix": "",
+        "suffix": "+",
+        "label": "CSI Build Days events",
+        "detail": "Virtual workshops + live in-person builds",
+        "tone": "purple"
+      },
+      {
+        "tag": "MILESTONE DEBUT",
+        "value": "1st",
+        "target": 1,
+        "prefix": "",
+        "suffix": "st",
+        "label": "In-person CSI Build Day in Toronto",
+        "detail": "Builders in the same room shipping live",
+        "tone": "magenta"
+      }
+    ],
+    "operatingGroups": ["Volaris", "Harris", "Jonas", "Vela", "Perseus"],
+    "platformWins": [
+      {
+        "badge": "ENTERPRISE SCALE",
+        "multiplier": "2×+",
+        "title": "GitHub Enterprise Developers",
+        "detail": "More than doubled adoption across CSI — now in the thousands.",
+        "beforePct": 44,
+        "afterPct": 100,
+        "tone": "green"
+      },
+      {
+        "badge": "AI ADOPTION",
+        "multiplier": "2×+",
+        "title": "GitHub Copilot Developers",
+        "detail": "More than doubled active Copilot builders — now in the thousands.",
+        "beforePct": 42,
+        "afterPct": 100,
+        "tone": "purple"
+      },
+      {
+        "badge": "PLATFORM CONSOLIDATION",
+        "multiplier": "30+",
+        "title": "Platform Migrations to GitHub",
+        "detail": "Teams moved codebases & workflows onto unified GitHub foundations.",
+        "beforePct": 28,
+        "afterPct": 92,
+        "tone": "orange"
+      }
+    ],
+    "aura": {
+      "title": "2026 CSI Builder Aura",
+      "archetype": "Hyper-Momentum Shippers",
+      "tags": ["1,500+ Community", "2×+ Enterprise & Copilot", "30+ Migrations", "Toronto Debut"]
+    }
+  }
+}

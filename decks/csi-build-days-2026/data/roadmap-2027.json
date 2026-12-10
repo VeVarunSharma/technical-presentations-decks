@@ -1,0 +1,46 @@
+{
+  "subtitle": "Proposed Q1–Q2 2027 lineup — editable preview (update decks/csi-build-days-2026/data/roadmap-2027.json)",
+  "tracks": ["All", "Security", "Agentic SDLC", "Foundry AI"],
+  "sessions": [
+    {
+      "quarter": "Jan 2027",
+      "track": "Security",
+      "icon": "🛡️",
+      "title": "AppSecDevOps Kickoff: Secure by Default",
+      "tldr": "GHAS, /security-review in Copilot App & CLI, Agentic Autofix, and Push Protection.",
+      "format": "Live demo + lab"
+    },
+    {
+      "quarter": "Feb 2027",
+      "track": "Security",
+      "icon": "🔗",
+      "title": "Supply Chain Defense & ARTEX Playbook",
+      "tldr": "Actions Workflow Lockfiles GA, Dependabot at scale, SBOMs, SLSA L3 & secret revocation.",
+      "format": "Threat-to-fix lab"
+    },
+    {
+      "quarter": "Mar 2027",
+      "track": "Agentic SDLC",
+      "icon": "⚙️",
+      "title": "GitHub Agentic Workflows (GA) Hands-On",
+      "tldr": "Author Markdown intent, deterministic prep, sandboxed agents, and safe-output PRs.",
+      "format": "Build-along workshop"
+    },
+    {
+      "quarter": "Apr 2027",
+      "track": "Foundry AI",
+      "icon": "🤖",
+      "title": "Microsoft Foundry + Copilot: Secure AI Apps",
+      "tldr": "Unified azure.yaml, eval.yaml quality/safety gates, OIDC Actions, and runtime tracing.",
+      "format": "Reference architecture"
+    },
+    {
+      "quarter": "May 2027",
+      "track": "Agentic SDLC",
+      "icon": "🚀",
+      "title": "Copilot App, Projects & Fusion in Practice",
+      "tldr": "Multi-repo orchestration, Cascade/Critique model routing, and stacked Agent Merge flows.",
+      "format": "Live workflow clinic"
+    }
+  ]
+}

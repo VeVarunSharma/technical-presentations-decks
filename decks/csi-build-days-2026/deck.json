@@ -1,0 +1,19 @@
+{
+  "id": "csi-build-days-2026",
+  "title": "CSI Build Days: Holiday 2026 Wrap-Up Special",
+  "description": "Year-end builder wrap-up covering GitHub Octoverse 2026 & CSI 2026 Wrapped, GitHub Universe 2026 TL;DR, 2027 Year of Security, Microsoft Foundry + Copilot, and the 2027 CSI Build Days roadmap.",
+  "brand": "github",
+  "theme": "copilot-dark",
+  "audience": "CSI developers and engineering teams",
+  "durationMinutes": 45,
+  "status": "draft",
+  "default": false,
+  "sources": "sources.md",
+  "learningObjectives": [
+    "Review 2026 developer momentum across GitHub Octoverse 2026 and Constellation Software Inc. (CSI).",
+    "Summarize the highest-impact GitHub Universe 2026 releases: Infrastructure, Copilot Fusion, Copilot App & Projects, AI Scanning, Supply Chain Security, and Agentic Workflows GA.",
+    "Explain why agentic threats such as ARTEX make automated AppSecDevOps essential for 2027.",
+    "Connect GitHub Copilot and Actions with Microsoft Foundry for secure, versioned AI application delivery.",
+    "Preview the proposed Q1–Q2 2027 CSI Build Days session lineup."
+  ]
+}
