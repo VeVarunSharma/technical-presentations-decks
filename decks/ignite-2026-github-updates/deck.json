@@ -1,0 +1,19 @@
+{
+  "id": "ignite-2026-github-updates",
+  "title": "Build, Modernize & Secure with GitHub Copilot",
+  "description": "Executive keynote deck on Microsoft Ignite 2026 GitHub updates: why 2027 is the Year of Security, how Copilot Fusion and MAI make modernization affordable, GitHub's 830K-LOC Rust rewrite proof, Codename MDASH + AI Scan defense, Agent 365 governance, and Monday-morning next steps.",
+  "brand": "github",
+  "theme": "copilot-dark",
+  "audience": "business leaders, technical leaders, CISOs, and developers",
+  "durationMinutes": 20,
+  "status": "active",
+  "default": false,
+  "sources": "sources.md",
+  "learningObjectives": [
+    "Articulate why machine-speed AI attacks (Artex, Storm-0940) make legacy application modernization a 2027 security imperative.",
+    "Quantify how Copilot Fusion, MAI Code 2, and prompt caching slash modernization token costs while topping public benchmarks.",
+    "Apply lessons from GitHub's 830K-line Copilot runtime migration to Rust to scope Wave 1 enterprise app modernization.",
+    "Combine shift-left Adaptive Code Review, On-Demand Secret Scanning, Bulk AI Scan, Codename MDASH, and Taskflow Agent triage to ship verified fixes instead of alert noise.",
+    "Govern fleets of autonomous agents with Microsoft Agent 365, Entra CLI SSO, and plugin-only enterprise controls."
+  ]
+}
