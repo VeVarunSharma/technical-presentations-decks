@@ -22,16 +22,41 @@
   <header class="site-header">
     <div class="page-shell site-header__inner">
       <a class="site-brand" href="./" aria-label="Technical presentations home">
-        <span class="site-brand__mark" data-octicon="mark-github" data-octicon-size="32"></span>
+        <span class="site-brand__mark" data-octicon="mark-github" data-octicon-size="28"></span>
         <span>Technical presentations</span>
       </a>
-      <a
-        class="button button--secondary"
-        href="https://github.com/VeVarunSharma/technical-presentations-decks"
-      >
-        <span data-octicon="repo"></span>
-        <span>View repository</span>
-      </a>
+      <div class="site-header__actions">
+        <a
+          class="button button--secondary button--compact site-header__about"
+          href="#about-me"
+        >
+          <img
+            class="site-header__avatar"
+            src="./src/home/assets/ve-sharma-avatar.jpg"
+            alt=""
+            width="20"
+            height="20"
+          >
+          <span>About Ve</span>
+        </a>
+        <button
+          class="button button--secondary button--compact"
+          id="theme-toggle"
+          type="button"
+          aria-label="Color mode: Auto"
+          title="Switch color mode (Auto, Light, Dark)"
+        >
+          <span class="theme-toggle__icon" id="theme-toggle-icon" data-octicon="sun"></span>
+          <span id="theme-toggle-label">Auto</span>
+        </button>
+        <a
+          class="button button--secondary button--compact site-header__repo"
+          href="https://github.com/VeVarunSharma/technical-presentations-decks"
+        >
+          <span data-octicon="repo"></span>
+          <span class="site-header__repo-label">View repository</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -39,37 +64,72 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="page-shell hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow">GitHub technical briefings</p>
           <h1 id="hero-title">Ideas built to be presented.</h1>
           <p class="hero__lede">
-            Source-controlled decks for platform, AI, security, and governance
-            conversations—designed for the room and published for the web.
+            Source-controlled briefings for platform, AI, security, and governance
+            conversations—designed for live rooms, workshops, and self-guided review.
+          </p>
+          <p class="hero__meta" aria-label="Presentation library overview">
+            <span><strong data-deck-total>—</strong> active briefings</span>
+            <span class="hero__meta-sep" aria-hidden="true">·</span>
+            <span><strong data-category-total>—</strong> topic tracks</span>
+            <span class="hero__meta-sep" aria-hidden="true">·</span>
+            <span>Keyboard, speaker notes &amp; print ready</span>
           </p>
           <div class="hero__actions">
             <a class="button button--primary" href="#presentations">
               <span data-octicon="book"></span>
               <span>Browse presentations</span>
             </a>
-            <a
+            <button
               class="button button--secondary"
-              href="https://github.com/VeVarunSharma/technical-presentations-decks"
+              id="hero-search-trigger"
+              type="button"
             >
-              <span data-octicon="repo"></span>
-              <span>Explore the source</span>
-            </a>
+              <span data-octicon="search"></span>
+              <span>Quick find</span>
+              <kbd class="kbd-chip" aria-hidden="true">/</kbd>
+            </button>
           </div>
         </div>
 
-        <aside class="hero__summary" aria-label="Presentation collection summary">
-          <span class="hero__summary-label">Available now</span>
-          <strong class="hero__summary-value" data-deck-total>—</strong>
-          <span class="hero__summary-caption">active technical presentations</span>
-          <div class="hero__summary-rule" aria-hidden="true"></div>
-          <p>
-            Open any deck directly, then use the keyboard, touch controls, or
-            presenter navigation to move through the story.
-          </p>
-        </aside>
+        <div class="hero__rail">
+          <aside class="about-card" id="about-me" aria-labelledby="about-me-title">
+            <img
+              class="about-card__avatar"
+              src="./src/home/assets/ve-sharma-avatar.jpg"
+              alt="Illustrated portrait of Ve Sharma wearing headphones"
+              width="92"
+              height="92"
+            >
+            <div class="about-card__body">
+              <div class="about-card__header">
+                <h2 class="about-card__title" id="about-me-title">Ve Sharma</h2>
+                <span class="about-card__org">Microsoft · GitHub</span>
+              </div>
+              <p class="about-card__role">
+                Senior Solution Engineer — Software · Canada
+              </p>
+              <p class="about-card__bio">
+                Partnering with Enterprise &amp; PubSec teams on AI-native velocity, legacy modernization, and shift-left security.
+              </p>
+              <div class="about-card__links" aria-label="Presenter links">
+                <a href="https://github.com/VeVarunSharma">@VeVarunSharma</a>
+                <span aria-hidden="true">·</span>
+                <a href="mailto:VeVarunSharma@GitHub.com">GitHub</a>
+                <span aria-hidden="true">·</span>
+                <a href="mailto:ve.sharma@Microsoft.com">Microsoft</a>
+              </div>
+            </div>
+          </aside>
+
+          <aside
+            class="spotlight"
+            id="featured-spotlight"
+            aria-label="Featured presentation spotlight"
+            hidden
+          ></aside>
+        </div>
       </div>
     </section>
 
@@ -80,30 +140,112 @@
     >
       <div class="page-shell">
         <div class="catalog__header">
-          <div>
-            <p class="eyebrow">Presentation library</p>
+          <div class="catalog__heading-group">
             <h2 id="catalog-title">Choose a briefing</h2>
+            <p class="catalog__subtitle">
+              Select a category tile, press <kbd class="kbd-chip">/</kbd> to search across titles and takeaways, or switch between grid and compact list views.
+            </p>
           </div>
-          <p class="catalog__count" id="deck-count" aria-live="polite">
-            Loading presentations…
-          </p>
+          <div class="catalog__status">
+            <p class="catalog__count" id="deck-count" aria-live="polite">
+              Loading presentations…
+            </p>
+            <button
+              class="reset-button"
+              id="reset-filters"
+              type="button"
+              hidden
+            >
+              <span data-octicon="filter-remove"></span>
+              <span>Reset filters</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="category-grid"
+          id="category-grid"
+          role="group"
+          aria-label="Browse presentations by category"
+        ></div>
+
+        <div class="catalog-toolbar" role="region" aria-label="Search and layout controls">
+          <div class="search-box">
+            <label class="sr-only" for="deck-search">Search presentations</label>
+            <span class="search-box__icon" data-octicon="search"></span>
+            <input
+              class="search-box__input"
+              id="deck-search"
+              type="search"
+              placeholder="Search titles, topics, audiences, or takeaways…"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <kbd class="kbd-chip search-box__hint" id="search-shortcut" aria-hidden="true">/</kbd>
+            <button
+              class="search-box__clear"
+              id="search-clear"
+              type="button"
+              aria-label="Clear search"
+              hidden
+            >
+              <span data-octicon="x"></span>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="sort-control">
+              <label class="sort-control__label" for="deck-sort">Sort</label>
+              <select class="sort-control__select" id="deck-sort">
+                <option value="featured">Featured first</option>
+                <option value="duration-asc">Shortest first</option>
+                <option value="duration-desc">Deep dives first</option>
+                <option value="title-asc">Title (A–Z)</option>
+              </select>
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Catalog layout">
+              <button
+                class="view-toggle__button"
+                type="button"
+                data-view-mode="grid"
+                aria-pressed="true"
+              >
+                <span data-octicon="apps"></span>
+                <span>Grid</span>
+              </button>
+              <button
+                class="view-toggle__button"
+                type="button"
+                data-view-mode="list"
+                aria-pressed="false"
+              >
+                <span data-octicon="rows"></span>
+                <span>List</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div
           class="deck-grid"
           id="deck-grid"
+          data-view="grid"
           aria-busy="true"
           aria-describedby="deck-count"
         ></div>
 
         <noscript>
           <div class="no-script">
-            <p>JavaScript is required for the presentation catalog.</p>
+            <p>JavaScript is required for interactive filtering and search.</p>
             <ul>
               <li><a href="./decks/gh-aw/">GitHub Agentic Workflows</a></li>
+              <li><a href="./decks/ignite-2026-github-updates/">Build, Modernize &amp; Secure with GitHub Copilot</a></li>
+              <li><a href="./decks/csi-build-days-2026/">CSI Build Days: Holiday 2026 Wrap-Up Special</a></li>
               <li><a href="./decks/ghas-ai-sdlc/">GitHub Advanced Security in the AI SDLC</a></li>
               <li><a href="./decks/copilot-governance/">GitHub Copilot Governance: Managed Settings at Scale</a></li>
               <li><a href="./decks/governance-at-scale/">Govern GitHub Copilot at Scale</a></li>
+              <li><a href="./decks/foundry-as-code/">Microsoft Foundry as Code</a></li>
             </ul>
           </div>
         </noscript>

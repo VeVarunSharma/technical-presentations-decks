@@ -51,6 +51,12 @@ if (!existsSync(decksDirectory)) {
       }
     }
 
+    for (const companion of manifest.companions || []) {
+      if (!existsSync(resolve(deckDirectory, companion.href))) {
+        errors.push(`${entry.name}: missing companion page ${companion.href}`);
+      }
+    }
+
     const brandDirectory = resolve(root, "brands", manifest.brand);
     if (!existsSync(resolve(brandDirectory, "brand.json")) || !existsSync(resolve(brandDirectory, "tokens.css"))) {
       errors.push(`${entry.name}: brand "${manifest.brand}" is not fully configured`);

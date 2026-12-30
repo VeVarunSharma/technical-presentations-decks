@@ -18,11 +18,12 @@ constraints.
 · [GH-AW handoff guide](decks/gh-aw/accelerator/guide.html)
 · [deterministic replay](decks/gh-aw/accelerator/replay.html)
 
-## Five decks
+## Decks
 
 | Deck | Customer conversation |
 |---|---|
 | [GitHub Agentic Workflows](decks/gh-aw/) | Bound repository automation with written intent, deterministic evidence, staged outputs, and human review. |
+| [CSI Build Days: Holiday 2026 Wrap-Up Special](decks/csi-build-days-2026/) | Review CSI's 2026 highlights and preview the 2027 Build Days roadmap. |
 | [Microsoft Foundry as Code](decks/foundry-as-code/) | Discuss source-controlled AI platform configuration. |
 | [GitHub Advanced Security in the AI SDLC](decks/ghas-ai-sdlc/) | Explore security controls across AI-assisted software delivery. |
 | [GitHub Copilot Governance: Managed Settings at Scale](decks/copilot-governance/) | Discuss managed settings and organizational governance. |

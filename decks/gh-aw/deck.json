@@ -9,6 +9,29 @@
   "status": "active",
   "default": true,
   "sources": "sources.md",
+  "categories": [
+    "agentic-workflows",
+    "factory-engineering",
+    "ci-cd",
+    "governance"
+  ],
+  "companions": [
+    {
+      "label": "Interactive replay",
+      "href": "accelerator/replay.html",
+      "icon": "beaker"
+    },
+    {
+      "label": "Handoff guide",
+      "href": "accelerator/guide.html",
+      "icon": "book"
+    },
+    {
+      "label": "Walkthrough",
+      "href": "accelerator/transcript.html",
+      "icon": "video"
+    }
+  ],
   "learningObjectives": [
     "Explain the security, supply-chain, and operational risks of wiring agent CLIs or actions directly into CI.",
     "Identify written Markdown intent and the declarative controls that constrain an agentic workflow.",

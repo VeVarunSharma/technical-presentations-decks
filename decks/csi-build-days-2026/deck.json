@@ -6,9 +6,14 @@
   "theme": "copilot-dark",
   "audience": "CSI developers and engineering teams",
   "durationMinutes": 45,
-  "status": "draft",
+  "status": "active",
   "default": false,
   "sources": "sources.md",
+  "categories": [
+    "csi-build-days",
+    "build-days",
+    "security"
+  ],
   "learningObjectives": [
     "Review 2026 developer momentum across GitHub Octoverse 2026 and Constellation Software Inc. (CSI).",
     "Summarize the highest-impact GitHub Universe 2026 releases: Infrastructure, Copilot Fusion, Copilot App & Projects, AI Scanning, Supply Chain Security, and Agentic Workflows GA.",

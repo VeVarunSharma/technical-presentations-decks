@@ -102,6 +102,102 @@ test.describe("homepage", () => {
       expect(hasHorizontalOverflow).toBe(false);
     }
   });
+
+  test("renders featured spotlight, quick about me card, and tile banners", async ({ page }) => {
+    const featuredDeck = activeDecks.find((deck) => deck.default) || activeDecks[0];
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const aboutCard = page.locator("#about-me");
+    await expect(aboutCard).toBeVisible();
+    await expect(aboutCard.getByRole("heading", { name: "Ve Sharma" })).toBeVisible();
+    const avatarLoaded = await aboutCard
+      .locator(".about-card__avatar")
+      .evaluate((img) => img.complete && img.naturalWidth > 0);
+    expect(avatarLoaded).toBe(true);
+
+    const banneredCards = page.locator('.deck-card[data-has-banner="true"]');
+    expect(await banneredCards.count()).toBeGreaterThanOrEqual(4);
+    const loadedBanners = await banneredCards
+      .locator(".deck-card__banner")
+      .evaluateAll((images) => images.every((img) => img.complete && img.naturalWidth > 0));
+    expect(loadedBanners).toBe(true);
+
+    const spotlight = page.locator("#featured-spotlight");
+    await expect(spotlight).toBeVisible();
+    await expect(spotlight).toHaveAttribute("data-spotlight-deck", featuredDeck.id);
+    await expect(spotlight.getByRole("heading", { name: featuredDeck.title })).toBeVisible();
+    await expect(spotlight.getByRole("link", { name: "Open featured deck" })).toHaveAttribute(
+      "href",
+      `./decks/${featuredDeck.id}/`,
+    );
+
+    for (const companion of featuredDeck.companions || []) {
+      await expect(spotlight.getByRole("link", { name: companion.label })).toHaveAttribute(
+        "href",
+        `./decks/${featuredDeck.id}/${companion.href}`,
+      );
+    }
+  });
+
+  test("filters by category tiles, supports / instant search, and toggles list view", async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 796 });
+    await page.goto("/");
+
+    const expectedCategories = [
+      "all",
+      "build-days",
+      "csi-build-days",
+      "agentic-workflows",
+      "ci-cd",
+      "factory-engineering",
+      "governance",
+      "security",
+    ];
+    for (const categoryId of expectedCategories) {
+      await expect(page.locator(`.category-tile[data-category="${categoryId}"]`)).toBeVisible();
+    }
+
+    const csiTile = page.locator('.category-tile[data-category="csi-build-days"]');
+    await csiTile.click();
+    await expect(csiTile).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/\?category=csi-build-days$/);
+    await expect(page.locator(".deck-card")).toHaveCount(1);
+    await expect(page.locator('[data-deck-id="csi-build-days-2026"]')).toBeVisible();
+    await expect(page.locator("#deck-count")).toContainText("Showing 1 of");
+
+    await csiTile.click();
+    await expect(page.locator('.category-tile[data-category="all"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".deck-card")).toHaveCount(activeDecks.length);
+
+    await page.locator("body").press("/");
+    const searchInput = page.locator("#deck-search");
+    await expect(searchInput).toBeFocused();
+
+    await searchInput.fill("lockfile");
+    await expect(page.locator('[data-deck-id="gh-aw"]')).toBeVisible();
+    expect(await page.locator(".deck-card").count()).toBeLessThan(activeDecks.length);
+
+    await searchInput.press("Escape");
+    await expect(searchInput).toHaveValue("");
+    await expect(page.locator(".deck-card")).toHaveCount(activeDecks.length);
+
+    await searchInput.fill("nonexistent-briefing-xyz");
+    await expect(page.locator(".catalog__empty")).toBeVisible();
+    await page.getByRole("button", { name: "Show all presentations" }).click();
+    await expect(page.locator(".deck-card")).toHaveCount(activeDecks.length);
+
+    const listToggle = page.locator('[data-view-mode="list"]');
+    await listToggle.click();
+    await expect(listToggle).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#deck-grid")).toHaveAttribute("data-view", "list");
+    await expect(page).toHaveURL(/\?view=list$/);
+
+    const listColumnCount = await page.locator(".deck-card").evaluateAll((cards) => {
+      const leftEdges = cards.map((card) => Math.round(card.getBoundingClientRect().left));
+      return new Set(leftEdges).size;
+    });
+    expect(listColumnCount).toBe(1);
+  });
 });
 
 for (const deck of decks) {
@@ -403,9 +499,11 @@ test("GHAS deck demos and complete release explorer remain available", async ({ 
   await expect(page.locator("#changelogSummary")).toContainText("79 of 79 updates");
 });
 
-test("CSI Build Days Holiday 2026 Wrapped and interactive controls work", async ({ page }) => {
-  await page.goto("/decks/csi-build-days-2026/");
+test("CSI Build Days opens from the homepage and interactive controls work", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /CSI Build Days/ }).click();
 
+  await expect(page).toHaveURL(/\/decks\/csi-build-days-2026\//);
   await expect(page.locator(".slide")).toHaveCount(16);
 
   // Speaker Notes drawer toggles with keyboard N and updates per slide

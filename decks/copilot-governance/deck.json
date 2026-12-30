@@ -9,6 +9,9 @@
   "status": "active",
   "default": false,
   "sources": "sources.md",
+  "categories": [
+    "governance"
+  ],
   "learningObjectives": [
     "Explain how managed settings delivery, precedence, and team specialization combine into an enterprise Copilot control plane.",
     "Distinguish MCP definition sources, eligibility gates, plugin packaging, customization lockdown, and per-tool execution approval.",
