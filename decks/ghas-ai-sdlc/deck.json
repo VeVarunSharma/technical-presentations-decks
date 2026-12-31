@@ -9,6 +9,10 @@
   "status": "active",
   "default": false,
   "sources": "sources.md",
+  "categories": [
+    "security",
+    "ci-cd"
+  ],
   "learningObjectives": [
     "Explain why AI-assisted development increases the need for continuous security controls.",
     "Map GitHub Advanced Security capabilities across the AI software development lifecycle.",

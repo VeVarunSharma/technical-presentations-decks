@@ -9,6 +9,11 @@
   "status": "active",
   "default": false,
   "sources": "sources.md",
+  "categories": [
+    "ci-cd",
+    "factory-engineering",
+    "agentic-workflows"
+  ],
   "learningObjectives": [
     "Explain why portal configuration alone is insufficient for reproducible, governed agent delivery.",
     "Identify the project, model, connection, toolbox, agent, environment, and deployment controls in the unified azure.yaml model.",

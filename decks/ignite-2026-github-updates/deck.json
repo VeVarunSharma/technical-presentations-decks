@@ -9,6 +9,12 @@
   "status": "active",
   "default": false,
   "sources": "sources.md",
+  "categories": [
+    "build-days",
+    "factory-engineering",
+    "security",
+    "governance"
+  ],
   "learningObjectives": [
     "Articulate why machine-speed AI attacks (Artex, Storm-0940) make legacy application modernization a 2027 security imperative.",
     "Quantify how Copilot Fusion, MAI Code 2, and prompt caching slash modernization token costs while topping public benchmarks.",
